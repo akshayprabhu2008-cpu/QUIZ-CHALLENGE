@@ -42,7 +42,7 @@
         <h2 style="color:red;">ATTEND THE QUIZ BELOW CAREFULLY</h2>
         <h3 style="color:grey;">NOTE: Answer the quiz below by clicking single option and it can't be edited after chosen</h3>
         <h3 style="color:grey;">TIPS: Refer basic html and css knowledge pdf</h3>
-        <a href="https://www.educative.io/courses/learn-html-css-javascript-from-scratch/what-is-html">CLICK ME</a>
+        <a href="">CLICK ME</a>
         <div id="p1" class="box">
             <h2>1. What is the abbrerviation of "HTML"?</h2>
             <button class="q1" onclick="checkans(this,true,'q1')">HYPER TEXT MARKUP LANGUAGE</button>
@@ -53,10 +53,10 @@
         </div>
         <div id="p2" class="box">
             <h2>2. What is correct sytax for COMMAND in HTML?</h2>
-            <button class="q2" onclick="checkans(this,false,'q2')">"tag--c--tag"</button> <br>
-            <button class="q2" onclick="checkans(this,true,'q2')">"tag!--c--tag"</button> <br>
-            <button class="q2" onclick="checkans(this,false,'q2')">"tag!ctag"</button> <br>
-            <button class="q2" onclick="checkans(this,false,'q2')">"tag!-c-tag"</button> <br>
+            <button class="q2" onclick="checkans(this,false,'q2')">"<--c-->"</button> <br>
+            <button class="q2" onclick="checkans(this,true,'q2')">"<!--c-->"</button> <br>
+            <button class="q2" onclick="checkans(this,false,'q2')">"<!c>"</button> <br>
+            <button class="q2" onclick="checkans(this,false,'q2')">"<!-c-></button> <br>
             <button class="qn" onclick="showpage('p3')">next question -></button> <br>
         </div>
         <div id="p3" class="box">
@@ -102,7 +102,7 @@
                 {
                     cb.style.backgroundColor = 'red';
                 }
-                let all = document.getElementsByClassName(gclass);
+                let all = document.getElementsByClassName(gClass);
                 for(let i = 0; i < all.length; i++)
                 {
                     all[i].disabled = true;
@@ -121,7 +121,7 @@
             function showscore()
             {
                 showpage('result');
-                document.getElementById("final").innerText = "Your Score is " + count + "/5";
+                document.getElementById("final").innerText = "Your Score is" + count + "/5";
             }
         </script>
     </body>
