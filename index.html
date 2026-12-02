@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>QUIZ CHALLENGE</title>
+        <style>
+            #p2,#p3,#p4,#p5,#result
+            {
+                display: none;
+            }
+            .box
+            {
+                background-color: #2a1b53;
+                border-style: double;
+                border-color: black;
+                padding: 20px;
+                border-radius: 8px;
+            }
+            button
+            {
+                background-color: #3b277a;
+                display: block;
+                margin-bottom: 10px;
+                padding: 10px 15px;
+                cursor: pointer;
+            }
+            .qn
+            {
+                background-color: #8b5cf6;
+                color:#ffffff;
+                text-align: center;
+                font-weight: bold;
+            }
+            body{
+                background-color: #1a103c;
+                color: #ffffff;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>WELCOME TO QUIZ CHALLENGE!!!!!!!!!</h1>
+        <h2 style="color:red;">ATTEND THE QUIZ BELOW CAREFULLY</h2>
+        <h3 style="color:grey;">NOTE: Answer the quiz below by clicking single option and it can't be edited after chosen</h3>
+        <h3 style="color:grey;">TIPS: Refer basic html and css knowledge pdf</h3>
+        <a href="https://www.educative.io/courses/learn-html-css-javascript-from-scratch/what-is-html">CLICK ME</a>
+        <div id="p1" class="box">
+            <h2>1. What is the abbrerviation of "HTML"?</h2>
+            <button class="q1" onclick="checkans(this,true,'q1')">HYPER TEXT MARKUP LANGUAGE</button>
+            <button class="q1" onclick="checkans(this,false,'q1')">HYPER TEXT MAKEUP LANGUAGE</button>
+            <button class="q1" onclick="checkans(this,false,'q1')">HIGH TEXT MARKUP LANGUAGE</button>
+            <button class="q1" onclick="checkans(this,false,'q1')">HIGR TEXT MAKEUP LANGUAGE</button>
+            <button class="qn" onclick="showpage('p2')">next question -></button>
+        </div>
+        <div id="p2" class="box">
+            <h2>2. What is correct sytax for COMMAND in HTML?</h2>
+            <button class="q2" onclick="checkans(this,false,'q2')">"<--c-->"</button> <br>
+            <button class="q2" onclick="checkans(this,true,'q2')">"<!--c-->"</button> <br>
+            <button class="q2" onclick="checkans(this,false,'q2')">"<!c>"</button> <br>
+            <button class="q2" onclick="checkans(this,false,'q2')">"<!-c-></button> <br>
+            <button class="qn" onclick="showpage('p3')">next question -></button> <br>
+        </div>
+        <div id="p3" class="box">
+            <h2>3. Why CSS is used for?</h2>
+            <button class="q3" onclick="checkans(this,false,'q3')">the structe of the web frame</button> <br>
+            <button class="q3" onclick="checkans(this,false,'q3')">the actions of the functions</button> <br>
+            <button class="q3" onclick="checkans(this,false,'q3')">the default packages</button> <br>
+            <button class="q3" onclick="checkans(this,true,'q3')">making design or style of web frame</button> <br>
+            <button class="qn" onclick="showpage('p4')">next question -></button> <br>
+        </div>
+        <div id="p4" class="box">
+            <h2>4. which of the following is not type of border style?</h2>
+            <button class="q4" onclick="checkans(this,false,'q4')">dashed</button> <br>
+            <button class="q4" onclick="checkans(this,false,'q4')">hidden</button> <br>
+            <button class="q4" onclick="checkans(this,true,'q4')">thin</button> <br>
+            <button class="q4" onclick="checkans(this,false,'q4')">none</button> <br>
+            <button class="qn" onclick="showpage('p5')">next question -></button> <br>
+        </div>
+        <div id="p5" class="box">
+            <h2>5. Which operator is used for universal selector?</h2>
+            <button class="q5" onclick="checkans(this,false,'q5')">.(dot)</button> <br>
+            <button class="q5" onclick="checkans(this,true,'q5')">*(apersent)</button> <br>
+            <button class="q5" onclick="checkans(this,false,'q5')">#(hastag)</button> <br>
+            <button class="q5" onclick="checkans(this,false,'q5')">tag name</button> <br>
+            <button class="qn" onclick="showpage('result')">next question -></button> <br>
+        </div>
+        <div id="result" class='box'>
+            <h2>The QUIZ is over!!</h2>
+            <h3 id="final"></h3>
+            <button onclick="showscore()">Result</button> <br>
+            <button style="border-style: groove; border-color: aqua;" onclick="location.reload()">Restart Quiz</button>
+        </div>
+        <script>
+            let count=0;
+            function checkans(cb,valid,gclass)
+            {
+                if(valid === true)
+                {
+                    cb.style.backgroundColor = 'green';
+                    count++;
+                }
+                else
+                {
+                    cb.style.backgroundColor = 'red';
+                }
+                let all = document.getElementsByClassName(gclass);
+                for(let i = 0; i < all.length; i++)
+                {
+                    all[i].disabled = true;
+                }
+            }
+            function showpage(pid)
+            {
+                document.getElementById("p1").style.display = 'none';
+                document.getElementById("p2").style.display = 'none';
+                document.getElementById("p3").style.display = 'none';
+                document.getElementById("p4").style.display = 'none';
+                document.getElementById("p5").style.display = 'none';
+                document.getElementById("result").style.display = 'none';
+                document.getElementById(pid).style.display = 'block';
+            }
+            function showscore()
+            {
+                showpage('result');
+                document.getElementById("final").innerText = "Your Score is " + count + "/5";
+            }
+        </script>
+    </body>
+</html>
